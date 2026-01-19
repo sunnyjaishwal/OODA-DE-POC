@@ -1,0 +1,43 @@
+default_environment: dev
+project_id: 019b8cbd-5097-73f2-9b7b-bef0417a1b09
+
+environments:
+  - name: dev
+  - name: staging
+  - name: prod
+
+plugins:
+  extractors:
+    - name: tap-json-files
+      namespace: tap_json_files
+      pip_url: -e tap-json-files
+      executable: tap-json-files
+      capabilities:
+        - discover
+        - catalog
+        - state
+      config:
+        path: data/price.json
+
+  loaders:
+    - name: target-s3
+      variant: crowemi
+      config:
+        format:
+          format_type: parquet
+          format_parquet:
+            get_schema_from_tap: true
+            validate: false
+
+        cloud_provider:
+          cloud_provider_type: aws
+          aws:
+            aws_bucket: lakehouse
+            aws_region: us-east-1
+            aws_access_key_id: admin
+            aws_secret_access_key: password
+            aws_endpoint_override: http://localhost:9000
+
+        prefix: raw/prices
+
+use_venv: false

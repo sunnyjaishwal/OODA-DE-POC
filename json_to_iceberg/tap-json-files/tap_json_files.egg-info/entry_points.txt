@@ -1,0 +1,2 @@
+[console_scripts]
+tap-json-files = tap_json_files.tap:TapJsonFiles.cli
