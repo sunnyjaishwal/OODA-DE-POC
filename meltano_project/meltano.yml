@@ -1,0 +1,67 @@
+default_environment: dev
+project_id: 019bbd9c-8727-749d-a9cf-ec249b0e2453
+environments:
+- name: dev
+- name: staging
+- name: prod
+plugins:
+  extractors:
+    - name: tap-csv-india
+      namespace: tap-csv
+      pip_url: git+https://github.com/MeltanoLabs/tap-csv.git
+      executable: tap-csv
+      config:
+        files:
+          - entity: india_payroll_pii
+            path: data/india_cell/india_payroll_pii.csv
+            keys: [emp_id]
+          - entity: india_vendor_invoices
+            path: data/india_cell/india_vendor_invoices.csv
+            keys: [invoice_id]
+
+    - name: tap-csv-us
+      namespace: tap-csv
+      pip_url: git+https://github.com/MeltanoLabs/tap-csv.git
+      executable: tap-csv
+      config:
+        files:
+          - entity: global_budget
+            path: data/us_hub/global_budget.csv
+            keys: [dept_id]
+
+  loaders:
+    - name: target-s3
+      variant: crowemi
+      pip_url: git+https://github.com/crowemi/target-s3.git
+      config:
+        format:
+          format_type: parquet
+          format_parquet:
+            get_schema_from_tap: true
+            validate: false
+        cloud_provider:
+          cloud_provider_type: aws
+          aws:
+            aws_region: us-east-1
+            aws_access_key_id: admin
+            aws_secret_access_key: password
+            aws_endpoint_override: http://localhost:9000
+        prefix: raw
+
+    # 2. Inherited Loader for India
+    - name: target-s3-india
+      inherit_from: target-s3
+      config:
+        cloud_provider:
+          aws:
+            aws_bucket: india-cell
+
+    # 3. Inherited Loader for US
+    - name: target-s3-us
+      inherit_from: target-s3
+      config:
+        cloud_provider:
+          aws:
+            aws_bucket: us-hub
+
+use_venv: false

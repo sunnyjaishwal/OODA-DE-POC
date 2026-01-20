@@ -1,0 +1,7 @@
+dept_id,dept_name,annual_budget_usd,fiscal_year
+ENG-01,Engineering,2500000,2024
+MKT-02,Marketing,800000,2024
+OPS-03,Operations,1200000,2024
+HR-04,Human Resources,400000,2024
+FIN-05,Finance,600000,2024
+LGL-06,Legal,300000,2024

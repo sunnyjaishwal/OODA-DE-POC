@@ -1,9 +1,0 @@
-pyproject.toml
-tap_json_files/__init__.py
-tap_json_files/tap.py
-tap_json_files.egg-info/PKG-INFO
-tap_json_files.egg-info/SOURCES.txt
-tap_json_files.egg-info/dependency_links.txt
-tap_json_files.egg-info/entry_points.txt
-tap_json_files.egg-info/requires.txt
-tap_json_files.egg-info/top_level.txt
