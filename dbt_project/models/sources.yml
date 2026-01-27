@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: spark_raw
+    database: iceberg
+    schema: india
+    tables:
+      - name: india_payroll_pii
+      - name: india_vendor_invoices
+
+  - name: us_sources
+    database: iceberg
+    schema: us
+    tables:
+      - name: global_budget

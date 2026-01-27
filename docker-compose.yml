@@ -70,6 +70,16 @@ services:
       tail -f /dev/null
       "
 
+#  trino:
+#    image: trinodb/trino
+#    container_name: trino
+#    networks:
+#      iceberg_net:
+#    ports:
+#      - "8081:8080"
+#    volumes:
+#      - ./trino/etc/catalog:/etc/trino/catalog
+
   trino:
     image: trinodb/trino
     container_name: trino
@@ -79,6 +89,32 @@ services:
       - "8081:8080"
     volumes:
       - ./trino/etc/catalog:/etc/trino/catalog
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/v1/info" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dbt:
+    image: python:3.11-slim
+    container_name: dbt-trino
+    networks:
+      iceberg_net:
+    ports:
+      - "8001:8001"
+    depends_on:
+      trino:
+        condition: service_healthy
+    volumes:
+      - ./dbt_project:/usr/app
+    environment:
+      - DBT_PROFILES_DIR=/usr/app
+      # This ensures the dbt command is recognized globally
+      - PATH=/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin:/root/.local/bin
+    working_dir: /usr/app
+    entrypoint: >
+      /bin/sh -c "apt-get update && apt-get install -y git && pip install dbt-trino && sleep infinity"
+
 
 networks:
   iceberg_net:

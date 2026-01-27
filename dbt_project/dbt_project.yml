@@ -1,0 +1,17 @@
+name: 'enterprise_lakehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  enterprise_lakehouse:
+    # This ensures every model in the 'silver' folder is an Iceberg table
+    silver:
+      +materialized: table
+      +table_type: iceberg
+      +format: parquet

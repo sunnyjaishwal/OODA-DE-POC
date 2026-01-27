@@ -10,14 +10,35 @@ The diagram below illustrates how your containers interact. The **REST Catalog**
 
 ---
 
+### Meltano Setup:
+
+- Create new virtual env using python 3.10 or 3.11
+
+- install all the packages in requirements.txt
+
+- Install meltano package using python -m pip install meltano / pip install meltano
+
+- Switch to meltano project root directory
+
+- RUN meltano install—To install all the plugins available in meltano project
+
+- RUN meltano run tap-name target-name
+
+Make sure the infra is up and running using docker compose (Minio should be up and running)
+
 ### 2. Step 1: Launching PySpark with Correct Bundles
 
 To bridge Spark to MinIO and Iceberg, you must include the S3A and AWS SDK packages. Run this command from your terminal:
 
 ```bash
 docker exec -it spark-iceberg pyspark \
-  --packages org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.4.3,org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262
-
+              --packages org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.4.3,org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262 \
+              --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000 \
+              --conf spark.hadoop.fs.s3a.path.style.access=true \
+              --conf spark.hadoop.fs.s3a.connection.ssl.enabled=false \
+              --conf spark.hadoop.fs.s3a.access.key=admin \
+              --conf spark.hadoop.fs.s3a.secret.key=password \
+              --conf spark.hadoop.fs.s3a.aws.credentials.provider=org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider
 ```
 
 ---
@@ -58,7 +79,8 @@ Follow this exact order to onboard data.
 #### A. Initialize the Namespace
 
 ```python
-spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.default")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.india")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.usa")
 
 ```
 
@@ -72,7 +94,7 @@ raw_path = "s3a://lakehouse/raw/prices/json_data/2026/01/16/"
 df = spark.read.parquet(raw_path)
 
 # Create the Iceberg table shell
-df.limit(0).writeTo("demo.default.prices").using("iceberg").create()
+df.limit(0).writeTo("demo.india.india_payroll_pii").using("iceberg").create()
 
 ```
 
@@ -83,7 +105,7 @@ Attach the raw files to the Iceberg table.
 ```python
 spark.sql(f"""
 CALL demo.system.add_files(
-  table => 'demo.default.prices',
+  table => 'demo.india.india_payroll_pii',
   source_table => '`parquet`.`{raw_path}`'
 )
 """).show()
@@ -95,6 +117,8 @@ CALL demo.system.add_files(
 ### 5. Step 4: Verify in Trino
 
 Since the REST catalog is shared, Trino will see the table immediately. Ensure your `iceberg.properties` has `s3.path-style-access=true`.
+- start trino container by using below command
+- docker exec -it trino trino
 
 ```sql
 -- In Trino CLI
