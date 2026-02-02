@@ -1,2 +1,32 @@
-.venv
-.venv1
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv1/
+venv/
+env*/
+
+# IDE
+.idea/
+.vscode/
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Meltano
+.meltano/
+meltano_project/.meltano/
+meltano_project/output/
+
+# Data & Storage (Local)
+warehouse/
+minio-data/
+*.db
+*.sqlite
+
+# OS Generated
+.DS_Store
+Thumbs.db

@@ -1,14 +1,9 @@
-{{ config(
-    materialized='table',
-    schema='india',
-    table_type='iceberg'
-) }}
 
 WITH india_spend AS (
     SELECT
         dept_id,
         SUM(annual_salary_inr) / 83.0 AS payroll_spend_usd
-    FROM {{ ref('stg_india_payroll') }}
+    FROM {{ ref('bronze_india_payroll') }}
     GROUP BY 1
 ),
 
@@ -17,7 +12,7 @@ us_budget AS (
         dept_id,
         dept_name,
         budget_usd
-    FROM {{ ref('stg_us_budget') }}
+    FROM {{ ref('bronze_usa_budget') }}
 )
 
 SELECT

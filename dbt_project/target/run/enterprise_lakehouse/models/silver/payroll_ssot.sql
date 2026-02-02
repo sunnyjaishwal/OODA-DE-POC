@@ -2,14 +2,12 @@
   
     
 
-    create table "iceberg"."india"."payroll_ssot__dbt_tmp"
+    create table "iceberg"."silver"."payroll_ssot__dbt_tmp"
       
       
     as (
-      
-
-WITH raw_payroll AS (
-    SELECT * FROM "iceberg"."india"."india_payroll_pii"
+      WITH raw_payroll AS (
+    SELECT * FROM "iceberg"."bronze"."bronze_india_payroll"
 )
 
 SELECT

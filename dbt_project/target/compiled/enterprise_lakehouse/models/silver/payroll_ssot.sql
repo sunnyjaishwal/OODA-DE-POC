@@ -1,7 +1,5 @@
-
-
 WITH raw_payroll AS (
-    SELECT * FROM "iceberg"."india"."india_payroll_pii"
+    SELECT * FROM "iceberg"."bronze"."bronze_india_payroll"
 )
 
 SELECT

@@ -8,8 +8,8 @@ sources:
       - name: india_payroll_pii
       - name: india_vendor_invoices
 
-  - name: us_sources
+  - name: usa_sources
     database: iceberg
-    schema: us
+    schema: usa
     tables:
       - name: global_budget

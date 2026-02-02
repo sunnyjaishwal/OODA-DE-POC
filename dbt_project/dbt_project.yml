@@ -10,8 +10,16 @@ test-paths: ["tests"]
 
 models:
   enterprise_lakehouse:
-    # This ensures every model in the 'silver' folder is an Iceberg table
+    bronze:
+      +schema: bronze
+      +materialized: view
     silver:
+      +schema: silver
+      +materialized: table
+      +table_type: iceberg
+      +format: parquet
+    gold:
+      +schema: gold
       +materialized: table
       +table_type: iceberg
       +format: parquet

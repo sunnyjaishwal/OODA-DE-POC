@@ -1,11 +1,6 @@
-{{ config(
-    materialized='table',
-    schema='india',
-    table_type='iceberg'
-) }}
 
 WITH raw_payroll AS (
-    SELECT * FROM {{ source('spark_raw', 'india_payroll_pii') }}
+    SELECT * FROM {{ ref('bronze_india_payroll') }}
 )
 
 SELECT
