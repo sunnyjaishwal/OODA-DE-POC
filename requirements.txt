@@ -45,3 +45,4 @@ python-dotenv~=1.2.1
 importlib_metadata~=8.7.1
 wrapt~=2.0.1
 pathlib_abc~=0.5.2
+pyspark~=3.5.0

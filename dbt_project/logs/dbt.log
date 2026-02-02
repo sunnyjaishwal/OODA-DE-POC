@@ -5722,3 +5722,884 @@ Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more
 [0m11:06:39.645939 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'static_parser': 'True', 'indirect_selection': 'eager', 'send_anonymous_usage_stats': 'True', 'log_path': '/usr/app/logs', 'partial_parse': 'True', 'fail_fast': 'False', 'quiet': 'False', 'version_check': 'True', 'log_format': 'default', 'invocation_command': 'dbt docs serve --port 8001 --host 0.0.0.0', 'cache_selected_only': 'False', 'log_cache_events': 'False', 'use_colors': 'True', 'printer_width': '80', 'no_print': 'None', 'write_json': 'True', 'target_path': 'None', 'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None', 'profiles_dir': '/usr/app', 'debug': 'False', 'introspect': 'True'}
 [0m11:06:39.874497 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '27637455-6702-41de-b246-715009ba2bb0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bf860609d50>]}
 [0m11:06:39.955192 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '27637455-6702-41de-b246-715009ba2bb0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bf8635b7ad0>]}
+[0m09:55:52.392290 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87a80ad0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87927050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87c54ed0>]}
+
+
+============================== 09:55:52.401738 | 923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039 ==============================
+[0m09:55:52.401738 [info ] [MainThread]: Running with dbt=1.11.2
+[0m09:55:52.403180 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'invocation_command': 'dbt build', 'log_path': '/usr/app/logs', 'no_print': 'None', 'target_path': 'None', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'fail_fast': 'False', 'printer_width': '80', 'partial_parse': 'True', 'write_json': 'True', 'cache_selected_only': 'False', 'version_check': 'True', 'use_colors': 'True', 'empty': 'False', 'static_parser': 'True', 'log_format': 'default', 'quiet': 'False', 'profiles_dir': '/usr/app', 'warn_error': 'None', 'log_cache_events': 'False'}
+[0m09:55:52.696794 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc8752e810>]}
+[0m09:55:52.779122 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc8a9f2f90>]}
+[0m09:55:52.780808 [info ] [MainThread]: Registered adapter: trino=1.10.1
+[0m09:55:52.869308 [debug] [MainThread]: checksum: 3d40d8bbe1bef07db1c24822f2dbfff8bc07f2a48ed4fe2658a40653aec0b54b, vars: {}, profile: , target: , version: 1.11.2
+[0m09:55:53.094904 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m09:55:53.096539 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m09:55:53.098228 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m09:55:53.131506 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87231ed0>]}
+[0m09:55:53.218436 [debug] [MainThread]: Wrote artifact WritableManifest to /usr/app/target/manifest.json
+[0m09:55:53.224303 [debug] [MainThread]: Wrote artifact SemanticManifest to /usr/app/target/semantic_manifest.json
+[0m09:55:53.260610 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc870ab850>]}
+[0m09:55:53.261744 [info ] [MainThread]: Found 7 models, 3 sources, 485 macros
+[0m09:55:53.264455 [info ] [MainThread]: 
+[0m09:55:53.265355 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m09:55:53.266199 [info ] [MainThread]: 
+[0m09:55:53.267240 [debug] [MainThread]: Acquiring new trino connection 'master'
+[0m09:55:53.272550 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m09:55:53.273226 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m09:55:53.273859 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m09:55:53.398537 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m09:55:53.397910 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m09:55:53.400243 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m09:55:53.401492 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m09:55:53.403171 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m09:55:53.404774 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m09:55:53.406496 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:55:53.408443 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:55:53.409909 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:55:53.411248 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m09:55:53.412506 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m09:55:53.413725 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m09:55:53.414971 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87525790>]}
+[0m09:55:53.415925 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc870cc510>]}
+[0m09:55:53.417062 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc855ee0d0>]}
+[0m09:55:58.766410 [debug] [ThreadPool]: SQL status: SUCCESS in 5.356 seconds
+[0m09:55:58.767679 [debug] [ThreadPool]: SQL status: SUCCESS in 5.361 seconds
+[0m09:55:58.769071 [debug] [ThreadPool]: SQL status: SUCCESS in 5.361 seconds
+[0m09:55:58.771623 [debug] [ThreadPool]: On list_iceberg: Close
+[0m09:55:58.773897 [debug] [ThreadPool]: On list_iceberg: Close
+[0m09:55:58.775867 [debug] [ThreadPool]: On list_iceberg: Close
+[0m09:55:58.779864 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now create_iceberg_gold)
+[0m09:55:58.780499 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now create_iceberg_silver)
+[0m09:55:58.780987 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now create_iceberg_bronze)
+[0m09:55:58.782209 [debug] [ThreadPool]: Creating schema "database: "iceberg"
+schema: "gold"
+"
+[0m09:55:58.783510 [debug] [ThreadPool]: Creating schema "database: "iceberg"
+schema: "silver"
+"
+[0m09:55:58.784763 [debug] [ThreadPool]: Creating schema "database: "iceberg"
+schema: "bronze"
+"
+[0m09:55:58.794717 [debug] [ThreadPool]: Using trino connection "create_iceberg_gold"
+[0m09:55:58.803112 [debug] [ThreadPool]: Using trino connection "create_iceberg_silver"
+[0m09:55:58.808547 [debug] [ThreadPool]: Using trino connection "create_iceberg_bronze"
+[0m09:55:58.810147 [debug] [ThreadPool]: On create_iceberg_gold: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "create_iceberg_gold"} */
+create schema if not exists "iceberg"."gold"
+[0m09:55:58.811371 [debug] [ThreadPool]: On create_iceberg_silver: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "create_iceberg_silver"} */
+create schema if not exists "iceberg"."silver"
+[0m09:55:58.812438 [debug] [ThreadPool]: On create_iceberg_bronze: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "create_iceberg_bronze"} */
+create schema if not exists "iceberg"."bronze"
+[0m09:55:58.813303 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:55:58.814683 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:55:58.815874 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:55:59.092445 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.276 seconds
+[0m09:55:59.093768 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.279 seconds
+[0m09:55:59.096015 [debug] [ThreadPool]: On create_iceberg_bronze: COMMIT
+[0m09:55:59.097300 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.284 seconds
+[0m09:55:59.098920 [debug] [ThreadPool]: On create_iceberg_silver: COMMIT
+[0m09:55:59.099951 [debug] [ThreadPool]: On create_iceberg_bronze: Close
+[0m09:55:59.101771 [debug] [ThreadPool]: On create_iceberg_gold: COMMIT
+[0m09:55:59.103016 [debug] [ThreadPool]: On create_iceberg_silver: Close
+[0m09:55:59.105612 [debug] [ThreadPool]: On create_iceberg_gold: Close
+[0m09:55:59.109941 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_iceberg_gold, now list_iceberg_gold)
+[0m09:55:59.110874 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_iceberg_silver, now list_iceberg_silver)
+[0m09:55:59.111678 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_iceberg_bronze, now list_iceberg_bronze)
+[0m09:55:59.133441 [debug] [ThreadPool]: Using trino connection "list_iceberg_gold"
+[0m09:55:59.139183 [debug] [ThreadPool]: Using trino connection "list_iceberg_silver"
+[0m09:55:59.145124 [debug] [ThreadPool]: Using trino connection "list_iceberg_bronze"
+[0m09:55:59.146833 [debug] [ThreadPool]: On list_iceberg_gold: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg_gold"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'gold') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'gold'
+[0m09:55:59.148575 [debug] [ThreadPool]: On list_iceberg_silver: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg_silver"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'silver') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'silver'
+[0m09:55:59.150184 [debug] [ThreadPool]: On list_iceberg_bronze: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg_bronze"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'bronze') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'bronze'
+[0m09:55:59.151546 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:55:59.153078 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:55:59.154169 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m09:56:00.931153 [debug] [ThreadPool]: SQL status: SUCCESS in 1.777 seconds
+[0m09:56:00.936214 [debug] [ThreadPool]: SQL status: SUCCESS in 1.785 seconds
+[0m09:56:00.938730 [debug] [ThreadPool]: On list_iceberg_bronze: ROLLBACK
+[0m09:56:00.946327 [debug] [ThreadPool]: On list_iceberg_bronze: Close
+[0m09:56:00.944344 [debug] [ThreadPool]: On list_iceberg_gold: ROLLBACK
+[0m09:56:00.939979 [debug] [ThreadPool]: SQL status: SUCCESS in 1.787 seconds
+[0m09:56:00.949844 [debug] [ThreadPool]: On list_iceberg_gold: Close
+[0m09:56:00.953895 [debug] [ThreadPool]: On list_iceberg_silver: ROLLBACK
+[0m09:56:00.957968 [debug] [ThreadPool]: On list_iceberg_silver: Close
+[0m09:56:00.961089 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87273650>]}
+[0m09:56:00.963200 [debug] [MainThread]: On master: COMMIT
+[0m09:56:00.974475 [debug] [Thread-1 (]: Began running node model.enterprise_lakehouse.bronze_india_payroll
+[0m09:56:00.975170 [debug] [Thread-2 (]: Began running node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m09:56:00.975915 [debug] [Thread-3 (]: Began running node model.enterprise_lakehouse.bronze_usa_budget
+[0m09:56:00.977508 [info ] [Thread-1 (]: 1 of 7 START sql view model bronze.bronze_india_payroll ........................ [RUN]
+[0m09:56:00.979691 [info ] [Thread-2 (]: 2 of 7 START sql view model bronze.bronze_india_vendors_invoices ............... [RUN]
+[0m09:56:00.981752 [info ] [Thread-3 (]: 3 of 7 START sql view model bronze.bronze_usa_budget ........................... [RUN]
+[0m09:56:00.983822 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_iceberg_silver, now model.enterprise_lakehouse.bronze_india_payroll)
+[0m09:56:00.985373 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_iceberg_gold, now model.enterprise_lakehouse.bronze_india_vendors_invoices)
+[0m09:56:00.986816 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_iceberg_bronze, now model.enterprise_lakehouse.bronze_usa_budget)
+[0m09:56:00.988299 [debug] [Thread-1 (]: Began compiling node model.enterprise_lakehouse.bronze_india_payroll
+[0m09:56:00.989765 [debug] [Thread-2 (]: Began compiling node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m09:56:00.991050 [debug] [Thread-3 (]: Began compiling node model.enterprise_lakehouse.bronze_usa_budget
+[0m09:56:00.997517 [debug] [Thread-1 (]: Writing injected SQL for node "model.enterprise_lakehouse.bronze_india_payroll"
+[0m09:56:01.002203 [debug] [Thread-2 (]: Writing injected SQL for node "model.enterprise_lakehouse.bronze_india_vendors_invoices"
+[0m09:56:01.006788 [debug] [Thread-3 (]: Writing injected SQL for node "model.enterprise_lakehouse.bronze_usa_budget"
+[0m09:56:01.016944 [debug] [Thread-3 (]: Began executing node model.enterprise_lakehouse.bronze_usa_budget
+[0m09:56:01.017601 [debug] [Thread-1 (]: Began executing node model.enterprise_lakehouse.bronze_india_payroll
+[0m09:56:01.018320 [debug] [Thread-2 (]: Began executing node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m09:56:01.058069 [debug] [Thread-3 (]: Writing runtime sql for node "model.enterprise_lakehouse.bronze_usa_budget"
+[0m09:56:01.062242 [debug] [Thread-1 (]: Writing runtime sql for node "model.enterprise_lakehouse.bronze_india_payroll"
+[0m09:56:01.066287 [debug] [Thread-2 (]: Writing runtime sql for node "model.enterprise_lakehouse.bronze_india_vendors_invoices"
+[0m09:56:01.076615 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.bronze_india_vendors_invoices"
+[0m09:56:01.078993 [debug] [Thread-2 (]: On model.enterprise_lakehouse.bronze_india_vendors_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.bronze_india_vendors_invoices"} */
+
+  create or replace view
+    "iceberg"."bronze"."bronze_india_vendors_invoices"
+  security definer
+  as
+    SELECT
+    invoice_id,
+    vendor_name,
+    amount_inr,
+    status,
+    dept_id,
+    invoice_date,
+    internal_risk_score,
+    flag_reason,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS processed_at
+FROM "iceberg"."india"."india_vendor_invoices"
+  
+[0m09:56:01.081739 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.bronze_usa_budget"
+[0m09:56:01.086255 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.bronze_india_payroll"
+[0m09:56:01.087740 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m09:56:01.091621 [debug] [Thread-3 (]: On model.enterprise_lakehouse.bronze_usa_budget: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.bronze_usa_budget"} */
+
+  create or replace view
+    "iceberg"."bronze"."bronze_usa_budget"
+  security definer
+  as
+    SELECT
+    dept_id,
+    dept_name,
+    CAST(annual_budget_usd AS DECIMAL(18, 2)) AS budget_usd,
+    fiscal_year,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS processed_at
+FROM "iceberg"."usa"."global_budget"
+  
+[0m09:56:01.093033 [debug] [Thread-1 (]: On model.enterprise_lakehouse.bronze_india_payroll: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.bronze_india_payroll"} */
+
+  create or replace view
+    "iceberg"."bronze"."bronze_india_payroll"
+  security definer
+  as
+    SELECT
+    emp_id,
+    full_name,
+    dept_id,
+    CAST(monthly_salary_inr AS DECIMAL(18, 2)) AS monthly_salary_inr,
+    (CAST(monthly_salary_inr AS DECIMAL(18, 2)) * 12) AS annual_salary_inr,
+    joining_date,
+    bank_account,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS processed_at
+FROM "iceberg"."india"."india_payroll_pii"
+  
+[0m09:56:01.097307 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m09:56:01.098844 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m09:56:02.178233 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 1.079 seconds
+[0m09:56:02.179933 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 1.092 seconds
+[0m09:56:02.181209 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 1.084 seconds
+[0m09:56:02.213825 [debug] [Thread-1 (]: On model.enterprise_lakehouse.bronze_india_payroll: ROLLBACK
+[0m09:56:02.215108 [debug] [Thread-2 (]: On model.enterprise_lakehouse.bronze_india_vendors_invoices: ROLLBACK
+[0m09:56:02.218124 [debug] [Thread-3 (]: On model.enterprise_lakehouse.bronze_usa_budget: ROLLBACK
+[0m09:56:02.222248 [debug] [Thread-1 (]: On model.enterprise_lakehouse.bronze_india_payroll: Close
+[0m09:56:02.224040 [debug] [Thread-2 (]: On model.enterprise_lakehouse.bronze_india_vendors_invoices: Close
+[0m09:56:02.225523 [debug] [Thread-3 (]: On model.enterprise_lakehouse.bronze_usa_budget: Close
+[0m09:56:02.229305 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc85550190>]}
+[0m09:56:02.231210 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc84310290>]}
+[0m09:56:02.233323 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc8547da90>]}
+[0m09:56:02.235506 [info ] [Thread-1 (]: 1 of 7 OK created sql view model bronze.bronze_india_payroll ................... [[32mCREATE VIEW[0m in 1.24s]
+[0m09:56:02.239334 [info ] [Thread-2 (]: 2 of 7 OK created sql view model bronze.bronze_india_vendors_invoices .......... [[32mCREATE VIEW[0m in 1.25s]
+[0m09:56:02.241905 [info ] [Thread-3 (]: 3 of 7 OK created sql view model bronze.bronze_usa_budget ...................... [[32mCREATE VIEW[0m in 1.25s]
+[0m09:56:02.244113 [debug] [Thread-1 (]: Finished running node model.enterprise_lakehouse.bronze_india_payroll
+[0m09:56:02.246330 [debug] [Thread-2 (]: Finished running node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m09:56:02.249723 [debug] [Thread-3 (]: Finished running node model.enterprise_lakehouse.bronze_usa_budget
+[0m09:56:02.252578 [debug] [Thread-4 (]: Began running node model.enterprise_lakehouse.compliance_ghost_employees
+[0m09:56:02.253295 [debug] [Thread-1 (]: Began running node model.enterprise_lakehouse.payroll_ssot
+[0m09:56:02.254667 [debug] [Thread-2 (]: Began running node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m09:56:02.259325 [debug] [Thread-3 (]: Began running node model.enterprise_lakehouse.global_finance_summary
+[0m09:56:02.260918 [info ] [Thread-4 (]: 4 of 7 START sql table model gold.compliance_ghost_employees ................... [RUN]
+[0m09:56:02.263282 [info ] [Thread-1 (]: 5 of 7 START sql table model silver.payroll_ssot ............................... [RUN]
+[0m09:56:02.265223 [info ] [Thread-2 (]: 6 of 7 START sql table model gold.compliance_high_value_invoices ............... [RUN]
+[0m09:56:02.267816 [info ] [Thread-3 (]: 7 of 7 START sql table model gold.global_finance_summary ....................... [RUN]
+[0m09:56:02.270319 [debug] [Thread-4 (]: Acquiring new trino connection 'model.enterprise_lakehouse.compliance_ghost_employees'
+[0m09:56:02.272184 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.enterprise_lakehouse.bronze_india_payroll, now model.enterprise_lakehouse.payroll_ssot)
+[0m09:56:02.274843 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.enterprise_lakehouse.bronze_india_vendors_invoices, now model.enterprise_lakehouse.compliance_high_value_invoices)
+[0m09:56:02.276840 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.enterprise_lakehouse.bronze_usa_budget, now model.enterprise_lakehouse.global_finance_summary)
+[0m09:56:02.278466 [debug] [Thread-4 (]: Began compiling node model.enterprise_lakehouse.compliance_ghost_employees
+[0m09:56:02.280127 [debug] [Thread-1 (]: Began compiling node model.enterprise_lakehouse.payroll_ssot
+[0m09:56:02.283044 [debug] [Thread-2 (]: Began compiling node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m09:56:02.286986 [debug] [Thread-3 (]: Began compiling node model.enterprise_lakehouse.global_finance_summary
+[0m09:56:02.296506 [debug] [Thread-4 (]: Writing injected SQL for node "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m09:56:02.303213 [debug] [Thread-1 (]: Writing injected SQL for node "model.enterprise_lakehouse.payroll_ssot"
+[0m09:56:02.309900 [debug] [Thread-2 (]: Writing injected SQL for node "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m09:56:02.317676 [debug] [Thread-3 (]: Writing injected SQL for node "model.enterprise_lakehouse.global_finance_summary"
+[0m09:56:02.339122 [debug] [Thread-1 (]: Began executing node model.enterprise_lakehouse.payroll_ssot
+[0m09:56:02.349186 [debug] [Thread-4 (]: Began executing node model.enterprise_lakehouse.compliance_ghost_employees
+[0m09:56:02.350318 [debug] [Thread-2 (]: Began executing node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m09:56:02.641913 [debug] [Thread-3 (]: Began executing node model.enterprise_lakehouse.global_finance_summary
+[0m09:56:02.713273 [debug] [Thread-1 (]: Writing runtime sql for node "model.enterprise_lakehouse.payroll_ssot"
+[0m09:56:02.753963 [debug] [Thread-3 (]: Writing runtime sql for node "model.enterprise_lakehouse.global_finance_summary"
+[0m09:56:02.754899 [debug] [Thread-4 (]: Writing runtime sql for node "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m09:56:02.758562 [debug] [Thread-2 (]: Writing runtime sql for node "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m09:56:02.768250 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.payroll_ssot"
+[0m09:56:02.770342 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m09:56:02.772030 [debug] [Thread-4 (]: Using trino connection "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m09:56:02.773359 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.payroll_ssot"} */
+
+  
+    
+
+    create table "iceberg"."silver"."payroll_ssot"
+      
+      
+    as (
+      WITH raw_payroll AS (
+    SELECT * FROM "iceberg"."bronze"."bronze_india_payroll"
+)
+
+SELECT
+    emp_id,
+    full_name,
+    dept_id,
+    monthly_salary_inr AS monthly_salary,
+    joining_date,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS dbt_updated_at
+FROM raw_payroll
+    )
+[0m09:56:02.776815 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.global_finance_summary"
+[0m09:56:02.777916 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_high_value_invoices"} */
+
+  
+    
+
+    create table "iceberg"."gold"."compliance_high_value_invoices"
+      
+      
+    as (
+      SELECT
+    invoice_id,
+    vendor_name,
+    CAST(amount_inr AS DECIMAL(18,2)) AS amount_inr,
+    flag_reason
+FROM "iceberg"."bronze"."bronze_india_vendors_invoices"
+WHERE CAST(amount_inr AS DECIMAL(18,2)) > 5000000
+    )
+[0m09:56:02.779531 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_ghost_employees: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_ghost_employees"} */
+
+  
+    
+
+    create table "iceberg"."gold"."compliance_ghost_employees"
+      
+      
+    as (
+      SELECT
+    bank_account,
+    count(*) as employee_count,
+    array_agg(full_name) as employees
+FROM "iceberg"."bronze"."bronze_india_payroll"
+GROUP BY bank_account
+HAVING count(*) > 1
+    )
+[0m09:56:02.781036 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m09:56:02.782534 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.global_finance_summary"} */
+
+  
+    
+
+    create table "iceberg"."gold"."global_finance_summary"
+      
+      
+    as (
+      WITH india_spend AS (
+    SELECT
+        dept_id,
+        SUM(annual_salary_inr) / 83.0 AS payroll_spend_usd
+    FROM "iceberg"."bronze"."bronze_india_payroll"
+    GROUP BY 1
+),
+
+us_budget AS (
+    SELECT
+        dept_id,
+        dept_name,
+        budget_usd
+    FROM "iceberg"."bronze"."bronze_usa_budget"
+)
+
+SELECT
+    b.dept_name,
+    b.budget_usd,
+    COALESCE(s.payroll_spend_usd, 0) AS actual_payroll_usd,
+    (b.budget_usd - COALESCE(s.payroll_spend_usd, 0)) AS remaining_budget_usd
+FROM us_budget b
+LEFT JOIN india_spend s ON b.dept_id = s.dept_id
+    )
+[0m09:56:02.784029 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m09:56:02.785780 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m09:56:02.789640 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m09:56:10.647706 [debug] [Thread-2 (]: SQL status: CREATE TABLE (73 rows) in 7.864 seconds
+[0m09:56:10.675430 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: ROLLBACK
+[0m09:56:10.679206 [debug] [Thread-3 (]: SQL status: CREATE TABLE (6 rows) in 7.890 seconds
+[0m09:56:10.695138 [debug] [Thread-1 (]: SQL status: CREATE TABLE (10_000 rows) in 7.914 seconds
+[0m09:56:10.697995 [debug] [Thread-4 (]: SQL status: CREATE TABLE (2 rows) in 7.913 seconds
+[0m09:56:10.733855 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: Close
+[0m09:56:10.750540 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: ROLLBACK
+[0m09:56:10.796728 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: ROLLBACK
+[0m09:56:10.811650 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_ghost_employees: ROLLBACK
+[0m09:56:10.834928 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_ghost_employees: Close
+[0m09:56:10.828250 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: Close
+[0m09:56:10.865368 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc854e62d0>]}
+[0m09:56:10.824252 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc856042d0>]}
+[0m09:56:10.847460 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc84351e90>]}
+[0m09:56:10.831199 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: Close
+[0m09:56:10.903216 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '923c8c6c-4c71-4d8f-b82a-eb0ad4cb0039', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc85494ad0>]}
+[0m09:56:10.893943 [info ] [Thread-2 (]: 6 of 7 OK created sql table model gold.compliance_high_value_invoices .......... [[32mCREATE TABLE (73 rows)[0m in 8.55s]
+[0m09:56:10.898460 [info ] [Thread-4 (]: 4 of 7 OK created sql table model gold.compliance_ghost_employees .............. [[32mCREATE TABLE (2 rows)[0m in 8.58s]
+[0m09:56:10.878782 [info ] [Thread-3 (]: 7 of 7 OK created sql table model gold.global_finance_summary .................. [[32mCREATE TABLE (6 rows)[0m in 8.59s]
+[0m09:56:10.919951 [info ] [Thread-1 (]: 5 of 7 OK created sql table model silver.payroll_ssot .......................... [[32mCREATE TABLE (10_000 rows)[0m in 8.63s]
+[0m09:56:10.927201 [debug] [Thread-2 (]: Finished running node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m09:56:10.938699 [debug] [Thread-4 (]: Finished running node model.enterprise_lakehouse.compliance_ghost_employees
+[0m09:56:10.955977 [debug] [Thread-3 (]: Finished running node model.enterprise_lakehouse.global_finance_summary
+[0m09:56:10.960221 [debug] [Thread-1 (]: Finished running node model.enterprise_lakehouse.payroll_ssot
+[0m09:56:10.997012 [debug] [MainThread]: On master: COMMIT
+[0m09:56:11.008209 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m09:56:11.017558 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.global_finance_summary' was properly closed.
+[0m09:56:11.019763 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.payroll_ssot' was properly closed.
+[0m09:56:11.022040 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.compliance_high_value_invoices' was properly closed.
+[0m09:56:11.023790 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.compliance_ghost_employees' was properly closed.
+[0m09:56:11.026006 [info ] [MainThread]: 
+[0m09:56:11.031172 [info ] [MainThread]: Finished running 4 table models, 3 view models in 0 hours 0 minutes and 17.76 seconds (17.76s).
+[0m09:56:11.041450 [debug] [MainThread]: Command end result
+[0m09:56:11.188224 [debug] [MainThread]: Wrote artifact WritableManifest to /usr/app/target/manifest.json
+[0m09:56:11.209762 [debug] [MainThread]: Wrote artifact SemanticManifest to /usr/app/target/semantic_manifest.json
+[0m09:56:11.236820 [debug] [MainThread]: Wrote artifact RunExecutionResult to /usr/app/target/run_results.json
+[0m09:56:11.238562 [info ] [MainThread]: 
+[0m09:56:11.240970 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m09:56:11.243865 [info ] [MainThread]: 
+[0m09:56:11.247263 [info ] [MainThread]: Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=7
+[0m09:56:11.253731 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 18.94731, "process_in_blocks": "44848", "process_kernel_time": 1.034388, "process_mem_max_rss": "127160", "process_out_blocks": "2312", "process_user_time": 3.548241}
+[0m09:56:11.262356 [debug] [MainThread]: Command `dbt build` succeeded at 09:56:11.261956 after 18.96 seconds
+[0m09:56:11.264667 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc87922210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc8790f250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cc8790f390>]}
+[0m09:56:11.268158 [debug] [MainThread]: Flushing usage events
+[0m09:56:13.070456 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:17:51.088852 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672e0f3090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672e0f3250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672e167910>]}
+
+
+============================== 10:17:51.101208 | 7d2d2ab1-90be-4c98-8719-83d4b65669f0 ==============================
+[0m10:17:51.101208 [info ] [MainThread]: Running with dbt=1.11.2
+[0m10:17:51.104422 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'warn_error': 'None', 'invocation_command': 'dbt build', 'debug': 'False', 'no_print': 'None', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'profiles_dir': '/usr/app', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'write_json': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': '/usr/app/logs', 'version_check': 'True', 'quiet': 'False', 'target_path': 'None', 'log_format': 'default', 'use_colors': 'True', 'printer_width': '80', 'log_cache_events': 'False', 'static_parser': 'True', 'introspect': 'True'}
+[0m10:17:51.532972 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672de2c850>]}
+[0m10:17:51.682821 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f673109e090>]}
+[0m10:17:51.689633 [info ] [MainThread]: Registered adapter: trino=1.10.1
+[0m10:17:51.876757 [debug] [MainThread]: checksum: 3d40d8bbe1bef07db1c24822f2dbfff8bc07f2a48ed4fe2658a40653aec0b54b, vars: {}, profile: , target: , version: 1.11.2
+[0m10:17:52.538097 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m10:17:52.539763 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m10:17:52.541218 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m10:17:52.652946 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672da8f490>]}
+[0m10:17:52.776431 [debug] [MainThread]: Wrote artifact WritableManifest to /usr/app/target/manifest.json
+[0m10:17:52.783766 [debug] [MainThread]: Wrote artifact SemanticManifest to /usr/app/target/semantic_manifest.json
+[0m10:17:52.838757 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672d71fcd0>]}
+[0m10:17:52.840547 [info ] [MainThread]: Found 7 models, 3 sources, 485 macros
+[0m10:17:52.844547 [info ] [MainThread]: 
+[0m10:17:52.846090 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m10:17:52.847436 [info ] [MainThread]: 
+[0m10:17:52.849201 [debug] [MainThread]: Acquiring new trino connection 'master'
+[0m10:17:52.856546 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m10:17:52.857565 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m10:17:52.858326 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m10:17:52.986084 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m10:17:52.986593 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m10:17:52.987279 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m10:17:52.988236 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m10:17:52.990483 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m10:17:52.992466 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m10:17:52.993976 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:17:52.995243 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:17:52.996756 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m10:17:52.998097 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m10:17:52.999458 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m10:17:53.002013 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m10:17:53.003893 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672d734d90>]}
+[0m10:17:53.005529 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672d73f110>]}
+[0m10:17:53.006699 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672d9addd0>]}
+[0m10:17:53.775510 [debug] [ThreadPool]: SQL status: SUCCESS in 0.781 seconds
+[0m10:17:53.778278 [debug] [ThreadPool]: SQL status: SUCCESS in 0.783 seconds
+[0m10:17:53.779240 [debug] [ThreadPool]: SQL status: SUCCESS in 0.782 seconds
+[0m10:17:53.780881 [debug] [ThreadPool]: On list_iceberg: Close
+[0m10:17:53.783185 [debug] [ThreadPool]: On list_iceberg: Close
+[0m10:17:53.785975 [debug] [ThreadPool]: On list_iceberg: Close
+[0m10:17:53.794042 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now list_iceberg_silver)
+[0m10:17:53.795025 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now list_iceberg_bronze)
+[0m10:17:53.795864 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now list_iceberg_gold)
+[0m10:17:53.825536 [debug] [ThreadPool]: Using trino connection "list_iceberg_silver"
+[0m10:17:53.832855 [debug] [ThreadPool]: Using trino connection "list_iceberg_bronze"
+[0m10:17:53.840216 [debug] [ThreadPool]: Using trino connection "list_iceberg_gold"
+[0m10:17:53.841606 [debug] [ThreadPool]: On list_iceberg_silver: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg_silver"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'silver') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'silver'
+[0m10:17:53.842961 [debug] [ThreadPool]: On list_iceberg_bronze: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg_bronze"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'bronze') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'bronze'
+[0m10:17:53.844501 [debug] [ThreadPool]: On list_iceberg_gold: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "connection_name": "list_iceberg_gold"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'gold') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'gold'
+[0m10:17:53.845561 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:17:53.846661 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:17:53.847841 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m10:17:54.860016 [debug] [ThreadPool]: SQL status: SUCCESS in 1.013 seconds
+[0m10:17:54.864112 [debug] [ThreadPool]: On list_iceberg_bronze: ROLLBACK
+[0m10:17:54.866537 [debug] [ThreadPool]: SQL status: SUCCESS in 1.019 seconds
+[0m10:17:54.870359 [debug] [ThreadPool]: On list_iceberg_bronze: Close
+[0m10:17:54.874363 [debug] [ThreadPool]: On list_iceberg_gold: ROLLBACK
+[0m10:17:54.875749 [debug] [ThreadPool]: SQL status: SUCCESS in 1.030 seconds
+[0m10:17:54.880017 [debug] [ThreadPool]: On list_iceberg_gold: Close
+[0m10:17:54.883452 [debug] [ThreadPool]: On list_iceberg_silver: ROLLBACK
+[0m10:17:54.893271 [debug] [ThreadPool]: On list_iceberg_silver: Close
+[0m10:17:54.899898 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672d8e4ed0>]}
+[0m10:17:54.901569 [debug] [MainThread]: On master: COMMIT
+[0m10:17:54.908209 [debug] [Thread-1 (]: Began running node model.enterprise_lakehouse.bronze_india_payroll
+[0m10:17:54.908805 [debug] [Thread-2 (]: Began running node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m10:17:54.909479 [debug] [Thread-3 (]: Began running node model.enterprise_lakehouse.bronze_usa_budget
+[0m10:17:54.911153 [info ] [Thread-1 (]: 1 of 7 START sql view model bronze.bronze_india_payroll ........................ [RUN]
+[0m10:17:54.913784 [info ] [Thread-2 (]: 2 of 7 START sql view model bronze.bronze_india_vendors_invoices ............... [RUN]
+[0m10:17:54.917036 [info ] [Thread-3 (]: 3 of 7 START sql view model bronze.bronze_usa_budget ........................... [RUN]
+[0m10:17:54.918886 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_iceberg_silver, now model.enterprise_lakehouse.bronze_india_payroll)
+[0m10:17:54.921383 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_iceberg_gold, now model.enterprise_lakehouse.bronze_india_vendors_invoices)
+[0m10:17:54.922954 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_iceberg_bronze, now model.enterprise_lakehouse.bronze_usa_budget)
+[0m10:17:54.924366 [debug] [Thread-1 (]: Began compiling node model.enterprise_lakehouse.bronze_india_payroll
+[0m10:17:54.926088 [debug] [Thread-2 (]: Began compiling node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m10:17:54.931524 [debug] [Thread-3 (]: Began compiling node model.enterprise_lakehouse.bronze_usa_budget
+[0m10:17:54.951599 [debug] [Thread-1 (]: Writing injected SQL for node "model.enterprise_lakehouse.bronze_india_payroll"
+[0m10:17:54.973888 [debug] [Thread-2 (]: Writing injected SQL for node "model.enterprise_lakehouse.bronze_india_vendors_invoices"
+[0m10:17:54.984295 [debug] [Thread-3 (]: Writing injected SQL for node "model.enterprise_lakehouse.bronze_usa_budget"
+[0m10:17:55.014382 [debug] [Thread-2 (]: Began executing node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m10:17:55.019971 [debug] [Thread-1 (]: Began executing node model.enterprise_lakehouse.bronze_india_payroll
+[0m10:17:55.034820 [debug] [Thread-3 (]: Began executing node model.enterprise_lakehouse.bronze_usa_budget
+[0m10:17:55.121020 [debug] [Thread-1 (]: Writing runtime sql for node "model.enterprise_lakehouse.bronze_india_payroll"
+[0m10:17:55.126723 [debug] [Thread-2 (]: Writing runtime sql for node "model.enterprise_lakehouse.bronze_india_vendors_invoices"
+[0m10:17:55.132856 [debug] [Thread-3 (]: Writing runtime sql for node "model.enterprise_lakehouse.bronze_usa_budget"
+[0m10:17:55.158859 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.bronze_india_payroll"
+[0m10:17:55.165081 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.bronze_usa_budget"
+[0m10:17:55.168513 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.bronze_india_vendors_invoices"
+[0m10:17:55.172133 [debug] [Thread-1 (]: On model.enterprise_lakehouse.bronze_india_payroll: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.bronze_india_payroll"} */
+
+  create or replace view
+    "iceberg"."bronze"."bronze_india_payroll"
+  security definer
+  as
+    SELECT
+    emp_id,
+    full_name,
+    dept_id,
+    CAST(monthly_salary_inr AS DECIMAL(18, 2)) AS monthly_salary_inr,
+    (CAST(monthly_salary_inr AS DECIMAL(18, 2)) * 12) AS annual_salary_inr,
+    joining_date,
+    bank_account,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS processed_at
+FROM "iceberg"."india"."india_payroll_pii"
+  
+[0m10:17:55.174151 [debug] [Thread-3 (]: On model.enterprise_lakehouse.bronze_usa_budget: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.bronze_usa_budget"} */
+
+  create or replace view
+    "iceberg"."bronze"."bronze_usa_budget"
+  security definer
+  as
+    SELECT
+    dept_id,
+    dept_name,
+    CAST(annual_budget_usd AS DECIMAL(18, 2)) AS budget_usd,
+    fiscal_year,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS processed_at
+FROM "iceberg"."usa"."global_budget"
+  
+[0m10:17:55.185937 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m10:17:55.183159 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:17:55.175903 [debug] [Thread-2 (]: On model.enterprise_lakehouse.bronze_india_vendors_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.bronze_india_vendors_invoices"} */
+
+  create or replace view
+    "iceberg"."bronze"."bronze_india_vendors_invoices"
+  security definer
+  as
+    SELECT
+    invoice_id,
+    vendor_name,
+    amount_inr,
+    status,
+    dept_id,
+    invoice_date,
+    internal_risk_score,
+    flag_reason,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS processed_at
+FROM "iceberg"."india"."india_vendor_invoices"
+  
+[0m10:17:55.203539 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m10:17:55.791878 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.606 seconds
+[0m10:17:55.812091 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.609 seconds
+[0m10:17:55.862577 [debug] [Thread-3 (]: On model.enterprise_lakehouse.bronze_usa_budget: ROLLBACK
+[0m10:17:55.872017 [debug] [Thread-2 (]: On model.enterprise_lakehouse.bronze_india_vendors_invoices: ROLLBACK
+[0m10:17:55.873664 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.691 seconds
+[0m10:17:55.875010 [debug] [Thread-3 (]: On model.enterprise_lakehouse.bronze_usa_budget: Close
+[0m10:17:55.877516 [debug] [Thread-2 (]: On model.enterprise_lakehouse.bronze_india_vendors_invoices: Close
+[0m10:17:55.900452 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c3a44d0>]}
+[0m10:17:55.898822 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c34a7d0>]}
+[0m10:17:55.886021 [debug] [Thread-1 (]: On model.enterprise_lakehouse.bronze_india_payroll: ROLLBACK
+[0m10:17:55.903923 [info ] [Thread-2 (]: 2 of 7 OK created sql view model bronze.bronze_india_vendors_invoices .......... [[32mCREATE VIEW[0m in 0.98s]
+[0m10:17:55.906981 [info ] [Thread-3 (]: 3 of 7 OK created sql view model bronze.bronze_usa_budget ...................... [[32mCREATE VIEW[0m in 0.97s]
+[0m10:17:55.909390 [debug] [Thread-1 (]: On model.enterprise_lakehouse.bronze_india_payroll: Close
+[0m10:17:55.911568 [debug] [Thread-2 (]: Finished running node model.enterprise_lakehouse.bronze_india_vendors_invoices
+[0m10:17:55.914329 [debug] [Thread-3 (]: Finished running node model.enterprise_lakehouse.bronze_usa_budget
+[0m10:17:55.917687 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c39ad10>]}
+[0m10:17:55.920514 [debug] [Thread-4 (]: Began running node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m10:17:55.923602 [info ] [Thread-1 (]: 1 of 7 OK created sql view model bronze.bronze_india_payroll ................... [[32mCREATE VIEW[0m in 1.00s]
+[0m10:17:55.927588 [info ] [Thread-4 (]: 4 of 7 START sql table model gold.compliance_high_value_invoices ............... [RUN]
+[0m10:17:55.930062 [debug] [Thread-1 (]: Finished running node model.enterprise_lakehouse.bronze_india_payroll
+[0m10:17:55.932332 [debug] [Thread-4 (]: Acquiring new trino connection 'model.enterprise_lakehouse.compliance_high_value_invoices'
+[0m10:17:55.934683 [debug] [Thread-2 (]: Began running node model.enterprise_lakehouse.compliance_ghost_employees
+[0m10:17:55.935451 [debug] [Thread-3 (]: Began running node model.enterprise_lakehouse.global_finance_summary
+[0m10:17:55.936087 [debug] [Thread-1 (]: Began running node model.enterprise_lakehouse.payroll_ssot
+[0m10:17:55.937048 [debug] [Thread-4 (]: Began compiling node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m10:17:55.938786 [info ] [Thread-2 (]: 5 of 7 START sql table model gold.compliance_ghost_employees ................... [RUN]
+[0m10:17:55.959436 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.enterprise_lakehouse.bronze_india_vendors_invoices, now model.enterprise_lakehouse.compliance_ghost_employees)
+[0m10:17:55.943488 [info ] [Thread-1 (]: 7 of 7 START sql table model silver.payroll_ssot ............................... [RUN]
+[0m10:17:55.956162 [debug] [Thread-4 (]: Writing injected SQL for node "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m10:17:55.941315 [info ] [Thread-3 (]: 6 of 7 START sql table model gold.global_finance_summary ....................... [RUN]
+[0m10:17:55.973880 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.enterprise_lakehouse.bronze_usa_budget, now model.enterprise_lakehouse.global_finance_summary)
+[0m10:17:55.968570 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.enterprise_lakehouse.bronze_india_payroll, now model.enterprise_lakehouse.payroll_ssot)
+[0m10:17:55.962753 [debug] [Thread-2 (]: Began compiling node model.enterprise_lakehouse.compliance_ghost_employees
+[0m10:17:55.975601 [debug] [Thread-3 (]: Began compiling node model.enterprise_lakehouse.global_finance_summary
+[0m10:17:55.977667 [debug] [Thread-1 (]: Began compiling node model.enterprise_lakehouse.payroll_ssot
+[0m10:17:55.986288 [debug] [Thread-2 (]: Writing injected SQL for node "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m10:17:55.996361 [debug] [Thread-3 (]: Writing injected SQL for node "model.enterprise_lakehouse.global_finance_summary"
+[0m10:17:55.997994 [debug] [Thread-4 (]: Began executing node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m10:17:56.004275 [debug] [Thread-1 (]: Writing injected SQL for node "model.enterprise_lakehouse.payroll_ssot"
+[0m10:17:56.054088 [debug] [Thread-2 (]: Began executing node model.enterprise_lakehouse.compliance_ghost_employees
+[0m10:17:56.060907 [debug] [Thread-3 (]: Began executing node model.enterprise_lakehouse.global_finance_summary
+[0m10:17:56.088512 [debug] [Thread-1 (]: Began executing node model.enterprise_lakehouse.payroll_ssot
+[0m10:17:56.165731 [debug] [Thread-2 (]: Writing runtime sql for node "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m10:17:56.166985 [debug] [Thread-4 (]: Writing runtime sql for node "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m10:17:56.211320 [debug] [Thread-1 (]: Writing runtime sql for node "model.enterprise_lakehouse.payroll_ssot"
+[0m10:17:56.219323 [debug] [Thread-3 (]: Writing runtime sql for node "model.enterprise_lakehouse.global_finance_summary"
+[0m10:17:56.239128 [debug] [Thread-4 (]: Using trino connection "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m10:17:56.242869 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_high_value_invoices"} */
+
+  
+    
+
+    create table "iceberg"."gold"."compliance_high_value_invoices__dbt_tmp"
+      
+      
+    as (
+      SELECT
+    invoice_id,
+    vendor_name,
+    CAST(amount_inr AS DECIMAL(18,2)) AS amount_inr,
+    flag_reason
+FROM "iceberg"."bronze"."bronze_india_vendors_invoices"
+WHERE CAST(amount_inr AS DECIMAL(18,2)) > 5000000
+    )
+[0m10:17:56.247914 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.payroll_ssot"
+[0m10:17:56.248817 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m10:17:56.254260 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.global_finance_summary"
+[0m10:17:56.256991 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m10:17:56.258918 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.payroll_ssot"} */
+
+  
+    
+
+    create table "iceberg"."silver"."payroll_ssot__dbt_tmp"
+      
+      
+    as (
+      WITH raw_payroll AS (
+    SELECT * FROM "iceberg"."bronze"."bronze_india_payroll"
+)
+
+SELECT
+    emp_id,
+    full_name,
+    dept_id,
+    monthly_salary_inr AS monthly_salary,
+    joining_date,
+    CAST(CURRENT_TIMESTAMP AS TIMESTAMP(6) WITH TIME ZONE) AS dbt_updated_at
+FROM raw_payroll
+    )
+[0m10:17:56.275194 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m10:17:56.270089 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_ghost_employees: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_ghost_employees"} */
+
+  
+    
+
+    create table "iceberg"."gold"."compliance_ghost_employees__dbt_tmp"
+      
+      
+    as (
+      SELECT
+    bank_account,
+    count(*) as employee_count,
+    array_agg(full_name) as employees
+FROM "iceberg"."bronze"."bronze_india_payroll"
+GROUP BY bank_account
+HAVING count(*) > 1
+    )
+[0m10:17:56.267805 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.global_finance_summary"} */
+
+  
+    
+
+    create table "iceberg"."gold"."global_finance_summary__dbt_tmp"
+      
+      
+    as (
+      WITH india_spend AS (
+    SELECT
+        dept_id,
+        SUM(annual_salary_inr) / 83.0 AS payroll_spend_usd
+    FROM "iceberg"."bronze"."bronze_india_payroll"
+    GROUP BY 1
+),
+
+us_budget AS (
+    SELECT
+        dept_id,
+        dept_name,
+        budget_usd
+    FROM "iceberg"."bronze"."bronze_usa_budget"
+)
+
+SELECT
+    b.dept_name,
+    b.budget_usd,
+    COALESCE(s.payroll_spend_usd, 0) AS actual_payroll_usd,
+    (b.budget_usd - COALESCE(s.payroll_spend_usd, 0)) AS remaining_budget_usd
+FROM us_budget b
+LEFT JOIN india_spend s ON b.dept_id = s.dept_id
+    )
+[0m10:17:56.284567 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m10:17:56.286329 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m10:17:59.205043 [debug] [Thread-4 (]: SQL status: CREATE TABLE (50 rows) in 2.955 seconds
+[0m10:17:59.228049 [debug] [Thread-4 (]: Using trino connection "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m10:17:59.230939 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_high_value_invoices"} */
+alter table "iceberg"."gold"."compliance_high_value_invoices" rename to "iceberg"."gold"."compliance_high_value_invoices__dbt_backup"
+[0m10:17:59.404566 [debug] [Thread-2 (]: SQL status: CREATE TABLE (2 rows) in 3.117 seconds
+[0m10:17:59.445700 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m10:17:59.462662 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_ghost_employees: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_ghost_employees"} */
+alter table "iceberg"."gold"."compliance_ghost_employees" rename to "iceberg"."gold"."compliance_ghost_employees__dbt_backup"
+[0m10:17:59.659607 [debug] [Thread-4 (]: SQL status: RENAME TABLE in 0.424 seconds
+[0m10:17:59.667601 [debug] [Thread-4 (]: Using trino connection "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m10:17:59.672206 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_high_value_invoices"} */
+alter table "iceberg"."gold"."compliance_high_value_invoices__dbt_tmp" rename to "iceberg"."gold"."compliance_high_value_invoices"
+[0m10:17:59.720002 [debug] [Thread-2 (]: SQL status: RENAME TABLE in 0.254 seconds
+[0m10:17:59.730733 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m10:17:59.732351 [debug] [Thread-3 (]: SQL status: CREATE TABLE (6 rows) in 3.446 seconds
+[0m10:17:59.733432 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_ghost_employees: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_ghost_employees"} */
+alter table "iceberg"."gold"."compliance_ghost_employees__dbt_tmp" rename to "iceberg"."gold"."compliance_ghost_employees"
+[0m10:17:59.743507 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.global_finance_summary"
+[0m10:17:59.747553 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.global_finance_summary"} */
+alter table "iceberg"."gold"."global_finance_summary" rename to "iceberg"."gold"."global_finance_summary__dbt_backup"
+[0m10:17:59.795043 [debug] [Thread-1 (]: SQL status: CREATE TABLE (10_000 rows) in 3.520 seconds
+[0m10:17:59.813290 [debug] [Thread-4 (]: SQL status: RENAME TABLE in 0.132 seconds
+[0m10:17:59.817637 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.payroll_ssot"
+[0m10:17:59.832326 [debug] [Thread-4 (]: Applying DROP to: "iceberg"."gold"."compliance_high_value_invoices__dbt_backup"
+[0m10:17:59.834156 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.payroll_ssot"} */
+alter table "iceberg"."silver"."payroll_ssot" rename to "iceberg"."silver"."payroll_ssot__dbt_backup"
+[0m10:17:59.836445 [debug] [Thread-2 (]: SQL status: RENAME TABLE in 0.091 seconds
+[0m10:17:59.840589 [debug] [Thread-4 (]: Using trino connection "model.enterprise_lakehouse.compliance_high_value_invoices"
+[0m10:17:59.853219 [debug] [Thread-2 (]: Applying DROP to: "iceberg"."gold"."compliance_ghost_employees__dbt_backup"
+[0m10:17:59.856860 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_high_value_invoices"} */
+
+    drop table if exists "iceberg"."gold"."compliance_high_value_invoices__dbt_backup"
+[0m10:17:59.859589 [debug] [Thread-2 (]: Using trino connection "model.enterprise_lakehouse.compliance_ghost_employees"
+[0m10:17:59.875078 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_ghost_employees: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.compliance_ghost_employees"} */
+
+    drop table if exists "iceberg"."gold"."compliance_ghost_employees__dbt_backup"
+[0m10:17:59.880438 [debug] [Thread-3 (]: SQL status: RENAME TABLE in 0.128 seconds
+[0m10:17:59.892140 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.global_finance_summary"
+[0m10:17:59.899391 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.global_finance_summary"} */
+alter table "iceberg"."gold"."global_finance_summary__dbt_tmp" rename to "iceberg"."gold"."global_finance_summary"
+[0m10:17:59.953197 [debug] [Thread-1 (]: SQL status: RENAME TABLE in 0.110 seconds
+[0m10:17:59.962155 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.payroll_ssot"
+[0m10:17:59.963734 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.payroll_ssot"} */
+alter table "iceberg"."silver"."payroll_ssot__dbt_tmp" rename to "iceberg"."silver"."payroll_ssot"
+[0m10:18:00.040177 [debug] [Thread-3 (]: SQL status: RENAME TABLE in 0.132 seconds
+[0m10:18:00.048228 [debug] [Thread-3 (]: Applying DROP to: "iceberg"."gold"."global_finance_summary__dbt_backup"
+[0m10:18:00.053296 [debug] [Thread-3 (]: Using trino connection "model.enterprise_lakehouse.global_finance_summary"
+[0m10:18:00.056193 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.global_finance_summary"} */
+
+    drop table if exists "iceberg"."gold"."global_finance_summary__dbt_backup"
+[0m10:18:00.088420 [debug] [Thread-1 (]: SQL status: RENAME TABLE in 0.123 seconds
+[0m10:18:00.098499 [debug] [Thread-1 (]: Applying DROP to: "iceberg"."silver"."payroll_ssot__dbt_backup"
+[0m10:18:00.102041 [debug] [Thread-1 (]: Using trino connection "model.enterprise_lakehouse.payroll_ssot"
+[0m10:18:00.103676 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: /* {"app": "dbt", "dbt_version": "1.11.2", "profile_name": "default", "target_name": "dev", "node_id": "model.enterprise_lakehouse.payroll_ssot"} */
+
+    drop table if exists "iceberg"."silver"."payroll_ssot__dbt_backup"
+[0m10:18:00.819091 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.956 seconds
+[0m10:18:00.820099 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.715 seconds
+[0m10:18:00.821863 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.944 seconds
+[0m10:18:00.823176 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.765 seconds
+[0m10:18:00.828235 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: ROLLBACK
+[0m10:18:00.831737 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: ROLLBACK
+[0m10:18:00.834949 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_ghost_employees: ROLLBACK
+[0m10:18:00.839172 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: ROLLBACK
+[0m10:18:00.840658 [debug] [Thread-4 (]: On model.enterprise_lakehouse.compliance_high_value_invoices: Close
+[0m10:18:00.841954 [debug] [Thread-1 (]: On model.enterprise_lakehouse.payroll_ssot: Close
+[0m10:18:00.843137 [debug] [Thread-2 (]: On model.enterprise_lakehouse.compliance_ghost_employees: Close
+[0m10:18:00.844490 [debug] [Thread-3 (]: On model.enterprise_lakehouse.global_finance_summary: Close
+[0m10:18:00.846710 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c226e10>]}
+[0m10:18:00.848208 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c213e90>]}
+[0m10:18:00.849721 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c432850>]}
+[0m10:18:00.850958 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7d2d2ab1-90be-4c98-8719-83d4b65669f0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672c38c0d0>]}
+[0m10:18:00.852369 [info ] [Thread-4 (]: 4 of 7 OK created sql table model gold.compliance_high_value_invoices .......... [[32mCREATE TABLE (50 rows)[0m in 4.91s]
+[0m10:18:00.854039 [info ] [Thread-1 (]: 7 of 7 OK created sql table model silver.payroll_ssot .......................... [[32mCREATE TABLE (10_000 rows)[0m in 4.88s]
+[0m10:18:00.855986 [info ] [Thread-2 (]: 5 of 7 OK created sql table model gold.compliance_ghost_employees .............. [[32mCREATE TABLE (2 rows)[0m in 4.89s]
+[0m10:18:00.857652 [info ] [Thread-3 (]: 6 of 7 OK created sql table model gold.global_finance_summary .................. [[32mCREATE TABLE (6 rows)[0m in 4.88s]
+[0m10:18:00.859320 [debug] [Thread-4 (]: Finished running node model.enterprise_lakehouse.compliance_high_value_invoices
+[0m10:18:00.860626 [debug] [Thread-1 (]: Finished running node model.enterprise_lakehouse.payroll_ssot
+[0m10:18:00.861901 [debug] [Thread-2 (]: Finished running node model.enterprise_lakehouse.compliance_ghost_employees
+[0m10:18:00.863282 [debug] [Thread-3 (]: Finished running node model.enterprise_lakehouse.global_finance_summary
+[0m10:18:00.869715 [debug] [MainThread]: On master: COMMIT
+[0m10:18:00.870938 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m10:18:00.872093 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.global_finance_summary' was properly closed.
+[0m10:18:00.873317 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.compliance_ghost_employees' was properly closed.
+[0m10:18:00.874243 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.payroll_ssot' was properly closed.
+[0m10:18:00.875215 [debug] [MainThread]: Connection 'model.enterprise_lakehouse.compliance_high_value_invoices' was properly closed.
+[0m10:18:00.876660 [info ] [MainThread]: 
+[0m10:18:00.878577 [info ] [MainThread]: Finished running 4 table models, 3 view models in 0 hours 0 minutes and 8.03 seconds (8.03s).
+[0m10:18:00.882407 [debug] [MainThread]: Command end result
+[0m10:18:00.940671 [debug] [MainThread]: Wrote artifact WritableManifest to /usr/app/target/manifest.json
+[0m10:18:00.947951 [debug] [MainThread]: Wrote artifact SemanticManifest to /usr/app/target/semantic_manifest.json
+[0m10:18:00.962569 [debug] [MainThread]: Wrote artifact RunExecutionResult to /usr/app/target/run_results.json
+[0m10:18:00.963962 [info ] [MainThread]: 
+[0m10:18:00.965906 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m10:18:00.968317 [info ] [MainThread]: 
+[0m10:18:00.970087 [info ] [MainThread]: Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=7
+[0m10:18:00.973422 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 9.990877, "process_in_blocks": "40584", "process_kernel_time": 1.119411, "process_mem_max_rss": "126796", "process_out_blocks": "0", "process_user_time": 4.413218}
+[0m10:18:00.974750 [debug] [MainThread]: Command `dbt build` succeeded at 10:18:00.974584 after 9.99 seconds
+[0m10:18:00.976501 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672e0e06d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672e0e3ed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f672e218f10>]}
+[0m10:18:00.977661 [debug] [MainThread]: Flushing usage events
+[0m10:18:02.630624 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -2,7 +2,7 @@ services:
   spark-iceberg:
     image: tabulario/spark-iceberg
     container_name: spark-iceberg
-#    build: spark/
+    #    build: spark/
     networks:
       iceberg_net:
     depends_on:
@@ -11,6 +11,8 @@ services:
     volumes:
       - ./warehouse:/home/iceberg/warehouse
       - ./notebooks:/home/iceberg/notebooks/notebooks
+      - ./meltano_project/data:/data
+      - ./scripts:/home/iceberg/scripts
     environment:
       - AWS_ACCESS_KEY_ID=admin
       - AWS_SECRET_ACCESS_KEY=password
@@ -49,7 +51,7 @@ services:
     ports:
       - 9001:9001
       - 9000:9000
-    command: ["server", "/data", "--console-address", ":9001"]
+    command: [ "server", "/data", "--console-address", ":9001" ]
   mc:
     depends_on:
       - minio
@@ -70,15 +72,15 @@ services:
       tail -f /dev/null
       "
 
-#  trino:
-#    image: trinodb/trino
-#    container_name: trino
-#    networks:
-#      iceberg_net:
-#    ports:
-#      - "8081:8080"
-#    volumes:
-#      - ./trino/etc/catalog:/etc/trino/catalog
+  #  trino:
+  #    image: trinodb/trino
+  #    container_name: trino
+  #    networks:
+  #      iceberg_net:
+  #    ports:
+  #      - "8081:8080"
+  #    volumes:
+  #      - ./trino/etc/catalog:/etc/trino/catalog
 
   trino:
     image: trinodb/trino
@@ -115,6 +117,88 @@ services:
     entrypoint: >
       /bin/sh -c "apt-get update && apt-get install -y git && pip install dbt-trino && sleep infinity"
 
+  postgres:
+    image: postgres:15
+    container_name: kestra-postgres
+    networks:
+      iceberg_net:
+    environment:
+      POSTGRES_DB: kestra
+      POSTGRES_USER: kestra
+      POSTGRES_PASSWORD: kestra_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "kestra" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kestra:
+    build: ./kestra_docker
+    image: kestra-custom:latest
+    user: root
+    container_name: kestra
+    networks:
+      iceberg_net:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    ports:
+      - "9191:8080"
+    environment:
+      KESTRA_CONFIGURATION: |
+        kestra:
+          server:
+            basic-auth:
+              enabled: false
+          jdbc:
+            type: postgres
+            url: jdbc:postgresql://postgres:5432/kestra
+            username: kestra
+            password: kestra_password
+          storage:
+            type: minio
+            minio:
+              endpoint: http://minio:9000
+              access-key: admin
+              secret-key: password
+              bucket: kestra-storage
+              region: us-east-1
+              secure: false
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/kestra-wd:/tmp/kestra-wd
+    command: server local
+
+  data-gen:
+    image: python:3.10-slim
+    container_name: data-gen
+    networks:
+      iceberg_net:
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: [ "/bin/sh", "-c", "pip install pandas && tail -f /dev/null" ]
+
+  meltano:
+    image: meltano/meltano:latest
+    container_name: meltano
+    networks:
+      iceberg_net:
+    volumes:
+      - ./meltano_project:/project
+    working_dir: /project
+    environment:
+      - TARGET_S3_AWS_ENDPOINT_OVERRIDE=http://minio:9000
+    entrypoint: /bin/sh
+    command: -c "meltano install && tail -f /dev/null"
 
 networks:
   iceberg_net:
+
+
+volumes:
+  postgres_data:

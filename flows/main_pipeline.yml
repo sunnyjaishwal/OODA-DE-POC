@@ -1,0 +1,53 @@
+id: ooda_pipeline
+namespace: io.kestra.ooda
+description: "End-to-End Pipeline: Generate Data -> Meltano Ingest -> Spark Register -> dbt Transform"
+
+tasks:
+  - id: 1_generate_data
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - echo "Starting Data Generation..."
+      - docker exec data-gen python data_source_generator.py
+
+  - id: 2_meltano_ingest_india
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - echo "Starting Meltano Ingestion (India)..."
+      - docker exec meltano meltano run tap-csv-india target-s3-india
+
+  - id: 3_meltano_ingest_us
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - echo "Starting Meltano Ingestion (US)..."
+      - docker exec meltano meltano run tap-csv-us target-s3-us
+
+  - id: 4_spark_register
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - echo "Registering Iceberg Tables..."
+      - >
+          docker exec spark-iceberg spark-submit
+          --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262
+          --conf spark.hadoop.fs.s3a.endpoint=http://minio:9000
+          --conf spark.hadoop.fs.s3a.access.key=admin
+          --conf spark.hadoop.fs.s3a.secret.key=password
+          --conf spark.hadoop.fs.s3a.path.style.access=true
+          --conf spark.hadoop.fs.s3a.aws.credentials.provider=org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider
+          --conf spark.hadoop.fs.s3a.connection.ssl.enabled=false
+          /home/iceberg/scripts/spark_ingestion.py
+
+  - id: 5_dbt_build
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - echo "Running dbt Build..."
+      - docker exec dbt-trino dbt build

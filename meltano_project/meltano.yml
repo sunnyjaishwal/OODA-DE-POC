@@ -45,7 +45,7 @@ plugins:
             aws_region: us-east-1
             aws_access_key_id: admin
             aws_secret_access_key: password
-            aws_endpoint_override: http://localhost:9000
+            aws_endpoint_override: http://minio:9000
         prefix: raw
 
     # 2. Inherited Loader for India
