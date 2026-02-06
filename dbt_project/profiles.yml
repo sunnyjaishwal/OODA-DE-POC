@@ -8,6 +8,6 @@ default:
       port: 8080
       catalog: iceberg  # As defined in your trino catalog config
       schema: india    # Default schema to work in
-      threads: 4
+      threads: 1
       http_scheme: http
   target: dev

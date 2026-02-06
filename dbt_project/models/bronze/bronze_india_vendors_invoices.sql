@@ -1,7 +1,7 @@
 SELECT
     invoice_id,
     vendor_name,
-    amount_inr,
+    CAST(amount_inr AS DECIMAL(18, 2)) AS amount_inr,
     status,
     dept_id,
     invoice_date,

@@ -37,6 +37,7 @@ services:
       - CATALOG_IO__IMPL=org.apache.iceberg.aws.s3.S3FileIO
       - CATALOG_S3_ENDPOINT=http://minio:9000
       - CATALOG_S3_PATH_STYLE_ACCESS=true
+      - CATALOG_URI=jdbc:sqlite:file:/tmp/iceberg_rest_catalog.db?journal_mode=WAL&busy_timeout=10000
   minio:
     image: minio/minio
     container_name: minio
@@ -172,6 +173,22 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /tmp/kestra-wd:/tmp/kestra-wd
     command: server local
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    networks:
+      iceberg_net:
+    ports:
+      - "3000:3000"
+    environment:
+      - MB_DB_TYPE=h2
+      - MB_DB_FILE_PATH=/metabase-data/metabase.db
+    volumes:
+      - ./metabase-data:/metabase-data
+    depends_on:
+      trino:
+        condition: service_healthy
 
   data-gen:
     image: python:3.10-slim

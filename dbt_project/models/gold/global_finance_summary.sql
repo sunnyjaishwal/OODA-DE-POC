@@ -2,8 +2,8 @@
 WITH india_spend AS (
     SELECT
         dept_id,
-        SUM(annual_salary_inr) / 83.0 AS payroll_spend_usd
-    FROM {{ ref('bronze_india_payroll') }}
+        SUM(annual_salary_usd) AS payroll_spend_usd
+    FROM {{ ref('silver_india_payroll') }}
     GROUP BY 1
 ),
 
@@ -12,7 +12,7 @@ us_budget AS (
         dept_id,
         dept_name,
         budget_usd
-    FROM {{ ref('bronze_usa_budget') }}
+    FROM {{ ref('silver_usa_budget') }}
 )
 
 SELECT

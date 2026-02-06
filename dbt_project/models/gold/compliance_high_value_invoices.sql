@@ -1,7 +1,7 @@
 SELECT
     invoice_id,
     vendor_name,
-    CAST(amount_inr AS DECIMAL(18,2)) AS amount_inr,
+    amount_usd,
     flag_reason
-FROM {{ ref('bronze_india_vendors_invoices') }}
-WHERE CAST(amount_inr AS DECIMAL(18,2)) > 5000000
+FROM {{ ref('silver_india_vendors_invoices') }}
+WHERE amount_inr > 5000000

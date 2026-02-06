@@ -46,3 +46,4 @@ This documentation is split into the following sections:
 3.  **[Transformation (dbt)](04_transformation_dbt.md)**: How to curate data into Iceberg tables.
 4.  **[Infrastructure](05_infrastructure.md)**: Details on Trino, MinIO, and Spark setup.
 5.  **[Runbook](06_runbook.md)**: Step-by-step guide to run the entire pipeline end-to-end.
+6.  **[Demo Walkthrough](09_demo_walkthrough.md)**: Comprehensive guide for the POC Demo.
